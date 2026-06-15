@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSOFF SUPER ARENA : SHOWTIME EDITION V5.1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --glass-white: rgba(255, 255, 255, 0.95);
+            --primary: #FF2E63;
+            --secondary: #08D9D6;
+            --accent: #FFD369;
+            --purple: #711A75;
+            --text-dark: #252A34;
+            --text-sub: #64748b;
+            --grad-blue: linear-gradient(135deg, #08D9D6 0%, #2196F3 100%);
+            --grad-pink: linear-gradient(135deg, #FF2E63 0%, #FF6B6B 100%);
+            --pink-neon: #ff2a74;
+            --green-neon: #00f5d4;
+            --blue-neon: #00f0ff;
+            --transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; }
+        
+        body { 
+            background: linear-gradient(-45deg, #FF9A9E, #FAD0C4, #FBC2EB, #A18CD1, #8FD3F4);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            min-height: 100vh;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .app-container { 
+            width: 100%; 
+            max-width: 1150px; 
+            height: 94vh; 
+            background: var(--glass-white); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 35px; 
+            padding: 25px; 
+            box-shadow: 0 30px 70px rgba(0,0,0,0.15), inset 0 0 1px 2px rgba(255,255,255,0.5); 
+            border: 3px solid #e0e7ff;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-header { text-align: center; margin-bottom: 5px; flex-shrink: 0; }
+        h1 { 
+            font-family: 'Chakra Petch', sans-serif; 
+            font-size: 2.6rem; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--primary), #ae445a, var(--purple), #2196F3);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 4s linear infinite;
+        }
+        @keyframes textShine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        .subtitle { color: var(--text-sub); font-size: 1rem; font-weight: 500; }
+
+        .screen { display: none; height: 100%; }
+        .screen.active { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            height: calc(100% - 65px); 
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1); 
+        }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.97) translateY(10px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+
+        /* --- SCREEN 1: SETUP --- */
+        .setup-content-wrapper { display: flex; flex-direction: column; justify-content: center; gap: 15px; flex: 1; }
+        .form-group { margin-bottom: 5px; }
+        label { font-weight: 700; color: var(--purple); display: block; margin-bottom: 8px; font-size: 1.1rem; }
+        .select-btn-group { display: flex; gap: 15px; }
+        .select-btn { 
+            flex: 1; padding: 14px; border: 3px solid #e2e8f0; background: #fff; 
+            border-radius: 20px; cursor: pointer; font-weight: 700; transition: var(--transition); font-size: 1.1rem; 
+        }
+        .select-btn:hover { transform: translateY(-2px); border-color: var(--purple); }
+        .select-btn.selected { 
+            border-color: var(--primary); background: #fff0f5; color: var(--primary); 
+            box-shadow: 0 8px 20px rgba(255,46,99,0.2); transform: scale(1.02);
+        }
+        .team-config-row { 
+            display: flex; align-items: center; gap: 15px; margin-bottom: 12px; 
+            background: linear-gradient(145deg, #f8f9fa, #ffffff); padding: 12px; border-radius: 20px; border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .emoji-selector-btn { 
+            width: 54px; height: 54px; background: white; border-radius: 16px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.8rem; cursor: pointer; border: 2px solid #cbd5e1; transition: var(--transition);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .emoji-selector-btn:hover { transform: scale(1.1) rotate(8deg); border-color: var(--secondary); box-shadow: 0 0 12px rgba(8,217,214,0.4); }
+        .input-text { flex: 1; padding: 14px; border-radius: 16px; border: 2px solid #e2e8f0; font-size: 1rem; outline: none; font-weight: 500; transition: var(--transition); }
+        .input-text:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(113,26,117,0.15); }
+
+        /* --- SCREEN 2: GAMEPLAY ARENA --- */
+        .team-hub { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; }
+        .team-pill { background: #fff; border: 2px solid #e2e8f0; padding: 10px; border-radius: 22px; text-align: center; transition: var(--transition); position: relative; }
+        .team-pill.active-turn { 
+            transform: translateY(-4px) scale(1.02); 
+            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.25);
+            animation: activeGlow 1.5s infinite alternate;
+        }
+        @keyframes activeGlow { from { box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2); } to { box-shadow: 0 12px 28px rgba(0, 240, 255, 0.5); } }
+        .team-pill.active-turn::after {
+            content: '🎲 กำลังเล่น'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: white; font-size: 0.7rem; font-weight: 800;
+            padding: 2px 14px; border-radius: 20px; box-shadow: 0 4px 8px rgba(255,46,99,0.3);
+        }
+        .pill-name { font-size: 0.95rem; font-weight: 700; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+        .pill-score { font-size: 1.6rem; font-weight: 800; font-family: 'Chakra Petch', sans-serif; margin-top: 2px; }
+
+        .timer-zone-wrapper { margin-bottom: 12px; }
+        .timer-container { width: 100%; height: 12px; background: #e2e8f0; border-radius: 10px; overflow: hidden; border: 2px solid #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
+        .timer-bar { width: 100%; height: 100%; background: var(--grad-blue); transform-origin: left; transition: transform 1s linear; }
+
+        .item-alert-box { 
+            background: linear-gradient(135deg, #fffefe, #fffbeb); border: 2px solid var(--accent); border-radius: 16px; 
+            padding: 10px; margin-bottom: 10px; text-align: center; font-size: 0.95rem; font-weight: 700; color: #b45309; 
+            display: none; animation: itemBounce 0.5s ease; 
+        }
+        @keyframes itemBounce { 0% { transform: scale(0.6); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .case-box { 
+            background: linear-gradient(135deg, #ffffff, #fcfdfe); 
+            border: 3px dashed var(--purple); 
+            border-radius: 26px; 
+            padding: 22px; 
+            text-align: center; 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.35rem; 
+            font-weight: 600; 
+            margin-bottom: 15px; 
+            line-height: 1.6; 
+            color: var(--text-dark); 
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.01), 0 10px 20px rgba(0,0,0,0.02);
+            transition: all 0.15s ease;
+        }
+        .case-box.gacha-flash {
+            background: #f1f5f9; border-color: var(--blue-neon);
+            box-shadow: 0 0 25px rgba(0,240,255,0.25); transform: scale(0.99);
+        }
+
+        .ansoff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 15px; }
+        .matrix-btn { 
+            background: #fff; border: 2px solid #e2e8f0; border-radius: 22px; padding: 14px 18px; 
+            min-height: 95px; text-align: left; cursor: pointer; transition: var(--transition); 
+            display: flex; flex-direction: column; justify-content: space-between; position: relative;
+        }
+        .matrix-btn:hover { transform: translateY(-4px); border-color: var(--purple); box-shadow: 0 10px 20px rgba(113,26,117,0.08); }
+        
+        .matrix-btn.correct-glow { 
+            border-color: var(--green-neon) !important; background: #f0fdf4 !important; 
+            box-shadow: 0 0 20px rgba(0,245,212,0.4) !important;
+        }
+        .matrix-btn.wrong-glow { 
+            border-color: var(--primary) !important; background: #fff5f7 !important; 
+            box-shadow: 0 0 20px rgba(255,42,116,0.3) !important;
+        }
+
+        .btn-title { font-weight: 800; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+        .btn-desc { font-size: 0.85rem; color: var(--text-sub); line-height: 1.4; font-weight: 400; margin-top: 3px; }
+        .chip-container { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+        .team-tag-chip { font-size: 0.75rem; padding: 3px 10px; border-radius: 10px; font-weight: bold; }
+
+        .action-btn { 
+            width: 100%; padding: 16px; border: none; border-radius: 50px; font-size: 1.25rem; font-weight: bold; 
+            color: white; cursor: pointer; transition: var(--transition); display: flex; align-items: center; 
+            justify-content: center; gap: 10px; flex-shrink: 0; box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .btn-gradient-blue { background: var(--grad-blue); box-shadow: 0 6px 20px rgba(8,217,214,0.3); }
+        .btn-gradient-pink { background: var(--grad-pink); box-shadow: 0 6px 20px rgba(255,46,99,0.3); }
+        .btn-disabled { background: #cbd5e1 !important; color: #94a3b8 !important; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+        /* --- 🏆 SCREEN 3: SUMMARY PODIUM (อัปเกรดใหม่ตามดีไซน์สไตล์มินิมอล 3D) --- */
+        .podium-wrapper { 
+            background: #1e1b4b; /* ปรับพื้นหลังเป็นสีน้ำเงินเข้มขรึมให้ขับเน้นสีแท่นให้เด่นชัด */
+            border-radius: 25px; 
+            padding: 30px 20px; 
+            margin: 10px 0; 
+            border: 2px solid #312e81; 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .podium { 
+            display: flex; 
+            align-items: flex-end; 
+            justify-content: center; 
+            gap: 25px; 
+            height: 250px; 
+            width: 100%; 
+            max-width: 650px; 
+        }
+        .podium-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30%;
+            text-align: center;
+        }
+        /* วงแหวนล้อมรอบอิโมจิและเอฟเฟกต์แสงโกลว์ดึงดูดสายตา */
+        .avatar-ring {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            animation: floatAnim 2s infinite ease-in-out;
+        }
+        .podium-emoji { font-size: 2.2rem; z-index: 2; }
+        
+        /* สีกรอบและแสงสะท้อนตามอันดับ (แต่คงโทนสีของระบบเดิมไว้) */
+        .p-col-1 .avatar-ring { 
+            border: 3px solid #ffaa00; 
+            box-shadow: 0 0 20px rgba(255,170,0,0.5); 
+        }
+        .p-col-2 .avatar-ring { 
+            border: 3px solid #94a3b8; 
+            box-shadow: 0 0 15px rgba(148,163,184,0.3); 
+        }
+        .p-col-3 .avatar-ring { 
+            border: 3px solid #d35400; 
+            box-shadow: 0 0 15px rgba(211,84,0,0.3); 
+        }
+
+        /* มงกุฎอันดับ 1 ของผู้ชนะ */
+        .crown-icon {
+            position: absolute;
+            top: -18px;
+            font-size: 1.3rem;
+            color: #ffd369;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        /* ชื่อทีมเหนือแท่นโพเดียม */
+        .podium-team-name { 
+            font-size: 0.9rem; 
+            font-weight: 700; 
+            color: #e2e8f0;
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            width: 100%; 
+            margin-bottom: 8px;
+        }
+        
+        /* สไตล์แท่นกลมมน (ตามรูปภาพต้นฉบับ) */
+        .podium-place { 
+            width: 100%;
+            border-radius: 20px 20px 12px 12px; 
+            color: white; 
+            font-weight: 800; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 15px 10px;
+            animation: podiumUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards; 
+        }
+        @keyframes podiumUp { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .p-1 { height: 110px; background: #ffaa00; order: 2; } /* อันดับ 1 อยู่ตรงกลาง */
+        .p-2 { height: 85px; background: #94a3b8; order: 1; }  /* อันดับ 2 อยู่ซ้าย */
+        .p-3 { height: 65px; background: #d35400; order: 3; }  /* อันดับ 3 อยู่ขวา */
+        
+        .p-1 .rank-num, .p-2 .rank-num, .p-3 .rank-num {
+            font-size: 1.8rem;
+            font-family: 'Chakra Petch';
+            font-weight: 700;
+            line-height: 1.1;
+            opacity: 0.4; /* ให้ตัวเลขเป็นลายน้ำจางๆ สไตล์ Minimal */
+            margin-bottom: 2px;
+        }
+
+        /* เม็ดยาแสดงผลคะแนนในแท่นแบบ 3D */
+        .podium-score { 
+            font-family: 'Chakra Petch'; 
+            font-size: 1rem; 
+            font-weight: 700;
+            background: rgba(0,0,0,0.22); 
+            padding: 3px 16px; 
+            border-radius: 20px; 
+            min-width: 60px;
+        }
+
+        /* แท่นกรณีไม่มีใครได้คะแนน */
+        .podium-column.zero-score-style .avatar-ring {
+            border: 2px dashed #64748b; box-shadow: none;
+        }
+        .podium-column.zero-score-style .podium-place {
+            height: 75px !important; background: #475569 !important; border: 2px dashed #64748b !important; order: unset !important;
+        }
+
+        .congrats-text { font-weight: 700; font-size: 1.2rem; color: var(--purple); margin: 8px 0; line-height: 1.5; }
+
+        /* ==================== SCREEN MODAL ==================== */
+        #emoji-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(37, 42, 52, 0.4); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: #b0b7c6; width: 95%; max-width: 650px; border-radius: 32px; padding: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+        .emoji-grid {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+            padding: 15px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.3); border-radius: 22px;
+        }
+        .picker-item {
+            background: #fff; border: none; border-radius: 16px; font-size: 2.2rem;
+            padding: 8px 0; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
+        }
+        .picker-item:hover { transform: scale(1.18) rotate(5deg); background: var(--accent); box-shadow: 0 6px 15px rgba(255,211,105,0.5); }
+
+        .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; display: none; }
+        .confetti { position: absolute; width: 8px; height: 8px; opacity: 0.8; animation: confettiFall 3.5s linear infinite; }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); left: var(--left); }
+            100% { transform: translateY(105vh) rotate(720deg); left: calc(var(--left) + var(--deviation)); }
+        }
+
+        /* ==================== 🌟 GLOBAL STATUS OVERLAY BANNER ==================== */
+        #game-status-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(37, 42, 52, 0.7); backdrop-filter: blur(10px);
+            z-index: 9999; display: none; justify-content: center; align-items: center;
+        }
+        .status-banner {
+            padding: 40px 70px; border-radius: 35px; text-align: center; color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 0 0 3px rgba(255,255,255,0.3);
+            animation: bannerBounceIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+            min-width: 480px;
+        }
+        .status-banner.state-correct { background: linear-gradient(135deg, #00f5d4 0%, #059669 100%); box-shadow: 0 0 50px rgba(0, 245, 212, 0.5); }
+        .status-banner.state-wrong { background: linear-gradient(135deg, #FF2E63 0%, #ae445a 100%); box-shadow: 0 0 50px rgba(255, 46, 99, 0.5); }
+        .status-banner.state-timeout { background: linear-gradient(135deg, #ffaa00 0%, #d97706 100%); box-shadow: 0 0 50px rgba(255, 170, 0, 0.5); }
+
+        @keyframes bannerBounceIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            70% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .status-title { font-family: 'Chakra Petch', sans-serif; font-size: 3.8rem; font-weight: 800; letter-spacing: 2px; text-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+        .status-subtitle { font-size: 1.35rem; font-weight: 500; opacity: 0.95; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="confetti-container" id="confetti-zone"></div>
+
+    <div id="game-status-overlay">
+        <div class="status-banner" id="status-banner-box">
+            <div class="status-title" id="status-main-title">🎉 ถูกต้อง!</div>
+            <div class="status-subtitle" id="status-sub-title">ทีมเก่งมาก วิเคราะห์กลยุทธ์ได้อย่างแม่นยำ</div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="game-header">
+            <h1>ANSOFF SUPER ARENA</h1>
+            <div class="subtitle">🚀 บอร์ดเกมประลองวิเคราะห์กลยุทธ์การตลาดสุดมันส์ ม.5</div>
+        </div>
+
+        <div id="screen-setup" class="screen active">
+            <div class="setup-content-wrapper">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-gamepad"></i> 1. จำนวนทีมผู้ร่วมอุดมการณ์</label>
+                    <div class="select-btn-group">
+                        <button class="select-btn selected" onclick="setTeamsCount(2)">2 กลุ่ม</button>
+                        <button class="select-btn" onclick="setTeamsCount(3)">3 กลุ่ม</button>
+                        <button class="select-btn" onclick="setTeamsCount(4)">4 กลุ่ม</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-signature"></i> 2. ปรับแต่งสัญลักษณ์และชื่อกลุ่ม</label>
+                    <div id="team-inputs-container"></div>
+                </div>
+            </div>
+
+            <button class="action-btn btn-gradient-blue" onclick="initAndStartGame()">เปิดระบบเข้าสู้สมรภูมิ 🔥</button>
+        </div>
+
+        <div id="screen-game" class="screen">
+            <div class="team-hub" id="game-scoreboard"></div>
+            <div class="item-alert-box" id="item-zone"></div>
+
+            <div class="timer-zone-wrapper">
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:5px; color:var(--text-dark); font-weight:700;">
+                    <span>⚡ ความเร็วในการประมวลผลกลยุทธ์</span>
+                    <span id="timer-text" style="font-weight:bold; color:var(--primary)">20 วินาที</span>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-bar" id="t-bar"></div>
+                </div>
+            </div>
+
+            <div class="case-box" id="case-display-box">
+                <div style="color:var(--text-sub);" id="case-placeholder">🎲 กดปุ่มด้านล่างเพื่อสุ่มสถานการณ์ทางธุรกิจรอบนี้!</div>
+            </div>
+
+            <div class="ansoff-grid">
+                <div class="matrix-btn" id="cell-0" onclick="answerClick(0)">
+                    <div class="btn-title" style="color:var(--pink-neon)"><span>1. เจาะตลาด</span>🎯</div>
+                    <div class="btn-desc">สินค้าเดิม + กลุ่มคนเดิม เน้นจัดโปรฯ ชวนซื้อซ้ำ</div>
+                    <div class="chip-container" id="chips-0"></div>
+                </div>
+                <div class="matrix-btn" id="cell-1" onclick="answerClick(1)">
+                    <div class="btn-title" style="color:#0077b6"><span>2. พัฒนาตลาด</span>🗺️</div>
+                    <div class="btn-desc">สินค้าเดิม + ลุยหาลูกค้ากลุ่มใหม่/เปิดสาขาเพิ่ม</div>
+                    <div class="chip-container" id="chips-1"></div>
+                </div>
+                <div class="matrix-btn" id="cell-2" onclick="answerClick(2)">
+                    <div class="btn-title" style="color:#d97706"><span>3. พัฒนาสินค้า</span>📦</div>
+                    <div class="btn-desc">สินค้าใหม่แกะกล่อง + ขายให้ฐานลูกค้าคนเดิม</div>
+                    <div class="chip-container" id="chips-2"></div>
+                </div>
+                <div class="matrix-btn" id="cell-3" onclick="answerClick(3)">
+                    <div class="btn-title" style="color:#059669"><span>4. กระจายธุรกิจ</span>🚀</div>
+                    <div class="btn-desc">สินค้าใหม่เอี่ยม + บุกเข้าหาตลาดใหม่ที่ไม่คุ้นเคย</div>
+                    <div class="chip-container" id="chips-3"></div>
+                </div>
+            </div>
+
+            <button class="action-btn btn-gradient-pink" id="gacha-trigger-btn" onclick="triggerGachaSpin()">1. หมุนวงล้อสุ่มเคสไอเดียธุรกิจ <i class="fa-solid fa-dice"></i></button>
+        </div>
+
+        <div id="screen-summary" class="screen" style="text-align: center;">
+            <h2 style="font-family:'Chakra Petch'; font-size:2rem; margin-top:5px;">🏆 โฉมหน้าสุดยอดนักการตลาด</h2>
+            <p style="color: var(--text-sub); font-size: 0.9rem;" id="summary-sub-title">ทำเนียบคะแนนวิเคราะห์กลยุทธ์ประจำคาบเรียน</p>
+
+            <div class="podium-wrapper">
+                <div class="podium" id="final-podium-container"></div>
+            </div>
+
+            <div class="congrats-text" id="winner-announcement-text"></div>
+
+            <button class="action-btn btn-gradient-blue" onclick="restartEntireGame()">ตั้งกระดานเริ่มประลองใหม่ 🔄</button>
+        </div>
+    </div>
+
+    <div id="emoji-modal-overlay">
+        <div class="modal-content">
+            <h3 style="color:white; margin-bottom:15px; font-weight:700; font-size:1.3rem;">🎯 เลือกไอคอนนำโชคประจำกลุ่ม</h3>
+            <div class="emoji-grid" id="modal-emoji-grid"></div>
+            <button class="action-btn" style="background: #e2e8f0; color: #475569; padding:10px 0;" onclick="closeEmojiModal()">ยกเลิกการเลือก</button>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+        function playSound(type) {
+            initAudio();
+            if (!audioCtx) return;
+            let now = audioCtx.currentTime;
+
+            if (type === 'tick') {
+                let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.type = 'sine'; osc.frequency.setValueAtTime(550, now);
+                gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                osc.start(now); osc.stop(now + 0.04);
+            } 
+            else if (type === 'success') {
+                let notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((freq, index) => {
+                    let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + (index * 0.07));
+                    gain.gain.setValueAtTime(0.12, now + (index * 0.07));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (index * 0.07) + 0.25);
+                    osc.start(now + (index * 0.07)); osc.stop(now + (index * 0.07) + 0.25);
+                });
+            } 
+            else if (type === 'error') {
+                let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.linearRampToValueAtTime(90, now + 0.4);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                osc.start(now); osc.stop(now + 0.45);
+            } 
+            else if (type === 'timeout') {
+                [0, 0.18].forEach(delay => {
+                    let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.type = 'square'; osc.frequency.setValueAtTime(440, now + delay);
+                    osc.frequency.linearRampToValueAtTime(220, now + delay + 0.12);
+                    gain.gain.setValueAtTime(0.15, now + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.15);
+                    osc.start(now + delay); osc.stop(now + delay + 0.15);
+                });
+            }
+            else if (type === 'victory') {
+                let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.type = 'square';
+                let notes = [349.23, 440.00, 523.25, 698.46, 880.00, 1046.50];
+                notes.forEach((f, idx) => { osc.frequency.setValueAtTime(f, now + (idx * 0.1)); });
+                gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                osc.start(now); osc.stop(now + 0.8);
+            }
+        }
+
+        const database = [
+            { text: "ร้านชานมไข่มุกเปิดใหม่ จัดแคมเปญลดแลกแจกแถม ลดราคา 50% ทุกวันพุธเพื่อดึงดูดใจให้นักเรียนคนเดิมกลับมาซื้อซ้ำเป็นประจำ", ans: 0 },
+            { text: "แบรนด์ร้านฟาสต์ฟู้ดชื่อดังในกรุงเทพฯ ตัดสินใจเซ็นสัญญาขนอุปกรณ์และวัตถุดิบไปขยายสาขาใหม่ในโซนภาคใต้ตอนล่าง", ans: 1 },
+            { text: "บริษัทแบรนด์โทรศัพท์มือถือยักษ์ใหญ่ ออกสินค้าไลน์ใหม่เป็น 'หูฟังบลูทูธไร้สาย' หวังวางขายให้กับกลุ่มสาวกผู้ใช้มือถือเดิม", ans: 2 },
+            { text: "โรงงานผลิตชิ้นส่วนยางรถยนต์ เจอบททดสอบวิกฤตเศรษฐกิจ เลยตัดสินใจโยกเงินทุนไปเปิดแบรนด์ 'ร้านบุฟเฟต์ชาบูปิ้งย่าง'", ans: 3 },
+            { text: "แบรนด์สกินแคร์เครื่องสำอางชั้นนำ ทุ่มงบยิงโฆษณาผ่านแอปพลิเคชัน TikTok มุ่งเป้าไปที่สาวๆ กลุ่มเดิมเพื่อกระตุ้นยอดขายครีมตัวเดิมให้พุ่งสูงขึ้น", ans: 0 },
+            { text: "ร้านส้มตำรสเด็ดชื่อดัง ปรับตัวรับยุคดิจิทัล หันมาผูกบัญชีเข้าระบบแอปพลิเคชันส่งเดลิเวอรี่เพื่อเจาะกลุ่มพนักงานออฟฟิศที่ทำงานในเมือง", ans: 1 },
+            { text: "แบรนด์กระเป๋าขวัญใจวัยรุ่น คิดค้นสินค้าไอเทมใหม่ 'หมวกแก๊ปสตรีทเรืองแสง' ออกมาวางจำหน่ายเพิ่มเติมให้สมาชิกเก่าซื้อสะสม", ans: 2 },
+            { text: "ค่ายเพลงบันเทิงยักษ์ใหญ่ ประกาศเปลี่ยนทิศทางธุรกิจครั้งสำคัญ หันมาเปิดตัวแบรนด์ใหม่ผลิต 'ครีมกันแดดสูตรออร์แกนิก'", ans: 3 },
+            { text: "แอปพลิเคชันดูหนังออนไลน์ ออกแพ็กเกจรายปีราคาประหยัดแชร์กับครอบครัวได้ หวังมัดใจฐานคนดูเดิมไม่ให้กดยกเลิกรับชม", ans: 0 },
+            { text: "เจ้าของสวนทุเรียนเกรดพรีเมี่ยม นำผลผลิตทุเรียนคัดเกรดลูกเดิม ส่งออกข้ามทวีปไปวางจำหน่ายที่ห้างหรูใจกลางประเทศญี่ปุ่น", ans: 1 },
+            { text: "ร้านเบเกอรี่หน้าโรงเรียน คิดค้นเมนูขนมคลีนสูตรใหม่ 'เค้กข้าวโอ๊ตไร้น้ำตาลโปรตีนสูง' วางขายเพิ่มเป็นทางเลือกให้ลูกค้าประจำที่กำลังลดน้ำหนัก", ans: 2 },
+            { text: "ร้านขายอุปกรณ์ซ่อมจักรยานแบบดั้งเดิม ตัดสินใจทุบโกดังเก่าทิ้ง แล้วเปลี่ยนพื้นที่ไปทำเป็นธุรกิจ 'โฮมสเตย์คาเฟ่ริมแม่น้ำ'", ans: 3 }
+        ];
+
+        const teamColors = ["#ff2a74", "#7b2cbf", "#00f0ff", "#ffe600"];
+        const defaultEmojis = ["🐙", "🐼", "🦁", "🐵"];
+        const megaEmojiList = ["🐙", "🐼", "🦁", "🐵", "🐯", "🦊", "🐱", "🐶", "🐹", "🐰", "🐻", "🐨", "🐷", "🐸", "🐣", "🦄", "🦖", "🐉", "🐋", "🐬", "🐝", "🦋", "🚀", "🎮", "💎", "👑", "🍕", "🍟", "🍦", "🌈"];
+
+        let teamsCount = 2;
+        let teams = []; 
+        let currentTurnIndex = 0;
+        let totalRoundsPlayed = 0;
+        let targetRounds = 0; 
+        let activeCase = null;
+        let isSpinning = false;
+        let playedCaseTexts = [];
+        
+        let timerVal = 20;
+        let timerInterval = null;
+        let activeItem = null; 
+        let currentEditingTeamIndex = null;
+
+        function setTeamsCount(count) {
+            teamsCount = count;
+            document.querySelectorAll('.select-btn').forEach((btn, idx) => {
+                btn.className = (idx === count - 2) ? "select-btn selected" : "select-btn";
+            });
+            renderNameInputs();
+        }
+
+        function renderNameInputs() {
+            const container = document.getElementById('team-inputs-container');
+            container.innerHTML = "";
+            for (let i = 1; i <= teamsCount; i++) {
+                let currentEmoji = defaultEmojis[i-1] || "🚀";
+                container.innerHTML += `
+                    <div class="team-config-row">
+                        <div class="emoji-selector-btn" id="emoji-display-${i}" onclick="openEmojiModal(${i})">${currentEmoji}</div>
+                        <input type="text" id="input-team-${i}" class="input-text" value="ทีมผู้บริหารที่ ${i}">
+                    </div>
+                `;
+            }
+        }
+        renderNameInputs();
+
+        function openEmojiModal(teamNum) {
+            currentEditingTeamIndex = teamNum;
+            const grid = document.getElementById('modal-emoji-grid');
+            grid.innerHTML = "";
+            megaEmojiList.forEach(emoji => {
+                grid.innerHTML += `<button class="picker-item" onclick="selectEmoji('${emoji}')">${emoji}</button>`;
+            });
+            document.getElementById('emoji-modal-overlay').style.display = 'flex';
+        }
+
+        function selectEmoji(emoji) {
+            if (currentEditingTeamIndex) {
+                document.getElementById(`emoji-display-${currentEditingTeamIndex}`).innerText = emoji;
+            }
+            closeEmojiModal();
+        }
+
+        function closeEmojiModal() {
+            document.getElementById('emoji-modal-overlay').style.display = 'none';
+            currentEditingTeamIndex = null;
+        }
+
+        function changeScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function initAndStartGame() {
+            initAudio();
+            teams = [];
+            for (let i = 1; i <= teamsCount; i++) {
+                let name = document.getElementById(`input-team-${i}`).value.trim();
+                let emoji = document.getElementById(`emoji-display-${i}`).innerText;
+                if(!name) name = `กลุ่มที่ ${i}`;
+                teams.push({ name: name, emoji: emoji, score: 0 });
+            }
+            
+            currentTurnIndex = 0;
+            totalRoundsPlayed = 0;
+            targetRounds = teamsCount * 3; 
+            playedCaseTexts = [];
+            activeCase = null;
+            isSpinning = false;
+
+            document.getElementById('confetti-zone').style.display = 'none';
+            document.getElementById('game-status-overlay').style.display = 'none';
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`chips-${i}`).innerHTML = "";
+                document.getElementById(`cell-${i}`).className = "matrix-btn";
+            }
+
+            buildScoreboardUI();
+            updateTurnFocus();
+            changeScreen('screen-game');
+        }
+
+        function buildScoreboardUI() {
+            const container = document.getElementById('game-scoreboard');
+            container.innerHTML = "";
+            container.style.gridTemplateColumns = `repeat(${teamsCount}, 1fr)`;
+            teams.forEach((t, idx) => {
+                container.innerHTML += `
+                    <div class="team-pill" id="pill-${idx}" style="border-top: 5px solid ${teamColors[idx]}">
+                        <div class="pill-name">${t.emoji} ${t.name}</div>
+                        <div class="pill-score" id="v-score-${idx}" style="color:${teamColors[idx]}">0</div>
+                    </div>
+                `;
+            });
+        }
+
+        function updateTurnFocus() {
+            teams.forEach((_, idx) => {
+                let pill = document.getElementById('pill-' + idx);
+                if(idx === currentTurnIndex) {
+                    pill.className = "team-pill active-turn";
+                    pill.style.borderColor = "#00f0ff";
+                    pill.style.background = "#f4fdff";
+                } else {
+                    pill.className = "team-pill";
+                    pill.style.borderColor = "#e2e8f0";
+                    pill.style.background = "#fff";
+                }
+            });
+            document.getElementById('gacha-trigger-btn').className = "action-btn btn-gradient-pink";
+            document.getElementById('gacha-trigger-btn').innerHTML = `🎯 ตาของกลุ่ม: [ ${teams[currentTurnIndex].emoji} ${teams[currentTurnIndex].name} ] กดสุ่มข้อสอบ <i class="fa-solid fa-dice-d20"></i>`;
+            document.getElementById('item-zone').style.display = "none";
+            activeItem = null;
+        }
+
+        function triggerGachaSpin() {
+            if (isSpinning || activeCase !== null) return;
+            isSpinning = true;
+            document.getElementById('gacha-trigger-btn').className = "action-btn btn-disabled";
+            
+            const displayBox = document.getElementById('case-display-box');
+            const placeholder = document.getElementById('case-placeholder');
+            if(placeholder) placeholder.remove();
+
+            for (let i = 0; i < 4; i++) document.getElementById(`cell-${i}`).className = "matrix-btn";
+
+            let count = 0;
+            let loop = setInterval(() => {
+                let r = database[Math.floor(Math.random() * database.length)];
+                displayBox.innerText = r.text;
+                
+                playSound('tick');
+                displayBox.classList.toggle('gacha-flash');
+                count++;
+
+                if (count > 7) {
+                    clearInterval(loop);
+                    displayBox.classList.remove('gacha-flash');
+                    
+                    let available = database.filter(c => !playedCaseTexts.includes(c.text));
+                    if (available.length === 0) available = database;
+
+                    activeCase = available[Math.floor(Math.random() * available.length)];
+                    playedCaseTexts.push(activeCase.text);
+
+                    displayBox.innerText = activeCase.text;
+                    document.getElementById('gacha-trigger-btn').innerText = "⚡ พิจารณาและกาวางแผนกลยุทธ์ด้านล่าง!";
+                    isSpinning = false;
+
+                    rollItemGacha();
+                    startTimerCountdown();
+                }
+            }, 90);
+        }
+
+        function rollItemGacha() {
+            const itemAlert = document.getElementById('item-zone');
+            let rand = Math.random();
+            if (rand < 0.15) {
+                activeItem = "X2";
+                itemAlert.innerHTML = `🌟 <b>ไอเทมคูณสองสุ่มเจอ!</b> รอบนี้ตอบถูกเบิ้ลคะแนนเป็น <b>+200 แต้ม</b>!`;
+                itemAlert.style.display = "block";
+            } else if (rand >= 0.15 && rand < 0.30) {
+                activeItem = "SHIELD";
+                itemAlert.innerHTML = `🛡️ <b>บาเรียโล่ป้องกัน!</b> หากรอบนี้ทีมตอบผิด <b>คะแนนจะไม่ลด</b>!`;
+                itemAlert.style.display = "block";
+            } else {
+                activeItem = null;
+                itemAlert.style.display = "none";
+            }
+        }
+
+        function startTimerCountdown() {
+            clearInterval(timerInterval);
+            timerVal = 20;
+            const bar = document.getElementById('t-bar');
+            const txt = document.getElementById('timer-text');
+            bar.style.transform = "scaleX(1)";
+            bar.style.background = "var(--grad-blue)";
+            txt.innerText = "20 วินาที";
+
+            timerInterval = setInterval(() => {
+                timerVal--;
+                txt.innerText = `${timerVal} วินาที`;
+                bar.style.transform = `scaleX(${timerVal / 20})`;
+
+                if (timerVal <= 5) bar.style.background = "var(--primary)";
+
+                if (timerVal <= 0) {
+                    clearInterval(timerInterval);
+                    timeoutForfeit();
+                }
+            }, 1000);
+        }
+
+        function showGlobalStatusOverlay(stateType, mainTitle, subTitle, duration) {
+            const overlay = document.getElementById('game-status-overlay');
+            const banner = document.getElementById('status-banner-box');
+            const titleEl = document.getElementById('status-main-title');
+            const subEl = document.getElementById('status-sub-title');
+
+            banner.className = "status-banner";
+            
+            if (stateType === 'correct') banner.classList.add('state-correct');
+            if (stateType === 'wrong') banner.classList.add('state-wrong');
+            if (stateType === 'timeout') banner.classList.add('state-timeout');
+
+            titleEl.innerHTML = mainTitle;
+            subEl.innerHTML = subTitle;
+            overlay.style.display = "flex";
+
+            setTimeout(() => {
+                overlay.style.display = "none";
+                finalizeTurnProgress();
+            }, duration);
+        }
+
+        function timeoutForfeit() {
+            playSound('timeout');
+            
+            document.getElementById('timer-text').innerText = "หมดเวลาวิเคราะห์! 💥";
+            document.getElementById(`cell-${activeCase.ans}`).classList.add('correct-glow');
+            document.getElementById(`chips-${activeCase.ans}`).innerHTML += `<div class="team-tag-chip" style="background:#cbd5e1; color:#475569;">⏱️ ฟาวล์</div>`;
+            
+            if (activeItem !== "SHIELD") {
+                teams[currentTurnIndex].score = Math.max(0, teams[currentTurnIndex].score - 50);
+            }
+            document.getElementById(`v-score-${currentTurnIndex}`).innerText = teams[currentTurnIndex].score;
+            
+            showGlobalStatusOverlay(
+                'timeout', 
+                '💥 หมดเวลา!', 
+                `ทีมผู้บริหาร <b>${teams[currentTurnIndex].emoji} ${teams[currentTurnIndex].name}</b> ตัดสินใจช้าเกินไป หัก 50 แต้ม!`, 
+                1600
+            );
+        }
+
+        function answerClick(boxIndex) {
+            if (activeCase === null || isSpinning) return;
+            clearInterval(timerInterval);
+
+            let isCorrect = (boxIndex === activeCase.ans);
+            if (isCorrect) {
+                playSound('success');
+                let earnedScore = (activeItem === "X2") ? 200 : 100;
+                teams[currentTurnIndex].score += earnedScore;
+                document.getElementById(`cell-${boxIndex}`).classList.add('correct-glow');
+                document.getElementById(`chips-${boxIndex}`).innerHTML += `<div class="team-tag-chip" style="background:${teamColors[currentTurnIndex]}; color:white;">🎉 ${teams[currentTurnIndex].emoji} ถูก</div>`;
+                
+                document.getElementById(`v-score-${currentTurnIndex}`).innerText = teams[currentTurnIndex].score;
+
+                showGlobalStatusOverlay(
+                    'correct', 
+                    '🎉 ถูกต้องแม่นยำ!', 
+                    `กลุ่ม <b>${teams[currentTurnIndex].emoji} ${teams[currentTurnIndex].name}</b> วิเคราะห์กลยุทธ์แตกฉาน รับคะแนนเพิ่มไปเลย!`, 
+                    1500
+                );
+            } else {
+                playSound('error');
+                if (activeItem !== "SHIELD") {
+                    teams[currentTurnIndex].score = Math.max(0, teams[currentTurnIndex].score - 50);
+                }
+                document.getElementById(`cell-${boxIndex}`).classList.add('wrong-glow');
+                document.getElementById(`cell-${activeCase.ans}`).classList.add('correct-glow');
+                document.getElementById(`chips-${activeCase.ans}`).innerHTML += `<div class="team-tag-chip" style="background:#fda4af; color:#9f1239">❌ ${teams[currentTurnIndex].emoji} ผิด</div>`;
+                
+                document.getElementById(`v-score-${currentTurnIndex}`).innerText = teams[currentTurnIndex].score;
+
+                let solutionText = document.getElementById(`cell-${activeCase.ans}`).querySelector('.btn-title').innerText;
+                showGlobalStatusOverlay(
+                    'wrong', 
+                    '❌ พลาดไปนิดเดียว!', 
+                    `กลยุทธ์ที่ถูกต้องคือกล่อง <b>[ ${solutionText} ]</b> นะเด็ก ๆ สู้ใหม่รอบหน้า!`, 
+                    1800
+                );
+            }
+        }
+
+        function finalizeTurnProgress() {
+            activeCase = null;
+            totalRoundsPlayed++;
+
+            if (totalRoundsPlayed >= targetRounds) {
+                triggerVictorySummary();
+            } else {
+                currentTurnIndex = (currentTurnIndex + 1) % teamsCount;
+                updateTurnFocus();
+                document.getElementById('case-display-box').innerHTML = `<div style="color:var(--text-dark); font-weight:700;">📦 บอร์ดพร้อมลุย! ตาของกลุ่ม [ ${teams[currentTurnIndex].emoji} ${teams[currentTurnIndex].name} ] กดปุ่มเริ่มหมุนข้อสุ่มถัดไปได้เลย!</div>`;
+            }
+        }
+
+        /* --- 🛠️ ฟังก์ชันสร้างแท่นโพเดียมแบบ Minimalist 3D ตามโครงสร้างใหม่ที่คุณต้องการ --- */
+        function triggerVictorySummary() {
+            playSound('victory');
+            const podiumContainer = document.getElementById('final-podium-container');
+            const announceText = document.getElementById('winner-announcement-text');
+            const subTitle = document.getElementById('summary-sub-title');
+            podiumContainer.innerHTML = "";
+
+            let maxScore = Math.max(...teams.map(t => t.score));
+
+            if (maxScore === 0) {
+                subTitle.innerHTML = "😔 ผลลัพธ์สมรภูมิรอบนี้เหงาเป็นพิเศษ";
+                announceText.innerHTML = "❌ <b>รอบนี้ตึงจัดจนกระดานเดือด! ไม่มีใครทำคะแนนได้เลย</b><br>คุณครูและเด็ก ๆ มาร่วมมือกันทบทวนตาราง Ansoff Matrix แล้วลองท้าทายใหม่อีกรอบนะค๊าบ! 💪💡";
+                
+                teams.forEach((t, idx) => {
+                    podiumContainer.innerHTML += `
+                        <div class="podium-column zero-score-style">
+                            <div class="avatar-ring">
+                                <span class="podium-emoji">🍃</span>
+                            </div>
+                            <div class="podium-team-name">${t.name}</div>
+                            <div class="podium-place">
+                                <span class="podium-score">${t.score}</span>
+                            </div>
+                        </div>`;
+                });
+            } else {
+                subTitle.innerHTML = "ทำเนียบคะแนนวิเคราะห์กลยุทธ์ประจำคาบเรียน";
+                let sorted = [...teams].sort((a, b) => b.score - a.score);
+
+                // แท่นอันดับ 2 (อยู่ฝั่งซ้าย)
+                if(sorted[1]) {
+                    podiumContainer.innerHTML += `
+                        <div class="podium-column p-col-2">
+                            <div class="avatar-ring">
+                                <span class="podium-emoji">${sorted[1].emoji}</span>
+                            </div>
+                            <div class="podium-team-name">${sorted[1].name}</div>
+                            <div class="podium-place p-2">
+                                <span class="rank-num">2</span>
+                                <span class="podium-score">${sorted[1].score}</span>
+                            </div>
+                        </div>`;
+                }
+
+                // แท่นอันดับ 1 (อยู่ตรงกลางพร้อมมงกุฎกษัตริย์)
+                podiumContainer.innerHTML += `
+                    <div class="podium-column p-col-1">
+                        <div class="avatar-ring">
+                            <i class="fa-solid fa-crown crown-icon"></i>
+                            <span class="podium-emoji">${sorted[0].emoji}</span>
+                        </div>
+                        <div class="podium-team-name" style="color:#ffd369;">🥇 ${sorted[0].name}</div>
+                        <div class="podium-place p-1">
+                            <span class="rank-num">1</span>
+                            <span class="podium-score">${sorted[0].score}</span>
+                        </div>
+                    </div>`;
+
+                // แท่นอันดับ 3 (อยู่ฝั่งขวา)
+                if(sorted[2]) {
+                    podiumContainer.innerHTML += `
+                        <div class="podium-column p-col-3">
+                            <div class="avatar-ring">
+                                <span class="podium-emoji">${sorted[2].emoji}</span>
+                            </div>
+                            <div class="podium-team-name">${sorted[2].name}</div>
+                            <div class="podium-place p-3">
+                                <span class="rank-num">3</span>
+                                <span class="podium-score">${sorted[2].score}</span>
+                            </div>
+                        </div>`;
+                }
+
+                announceText.innerHTML = `🎉 ยินดีกับกลุ่มนักบริหาร <b>${sorted[0].emoji} ${sorted[0].name}</b> <br>ที่ทำคะแนนสูงสุดประจำคาบเรียนในวันนี้!`;
+                startConfettiEffect();
+            }
+
+            changeScreen('screen-summary');
+        }
+
+        function startConfettiEffect() {
+            const zone = document.getElementById('confetti-zone');
+            zone.innerHTML = ""; zone.style.display = "block";
+            const colors = ['#FF2E63', '#08D9D6', '#FFD369', '#711A75', '#00f5d4', '#00f0ff'];
+            for (let i = 0; i < 65; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.setProperty('--left', Math.random() * 100 + 'vw');
+                conf.style.setProperty('--deviation', (Math.random() * 40 - 20) + 'vw');
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDelay = (Math.random() * 2.5) + 's';
+                conf.style.width = (Math.random() * 6 + 6) + 'px';
+                conf.style.height = (Math.random() * 12 + 6) + 'px';
+                zone.appendChild(conf);
+            }
+        }
+
+        function restartEntireGame() {
+            changeScreen('screen-setup');
+            setTeamsCount(2);
+        }
+    </script>
+</body>
+</html>
